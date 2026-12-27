@@ -1,8 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
   workflow_call:
@@ -18,10 +16,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-        with:
-          go-version-file: go.mod
-      - name: 安装依赖和 CLI
-        run: sh scripts/setup.sh
-      - name: 检查和测试
-        run: sh scripts/check.sh
+      - uses: AlonaBot/AlonaBot/.github/actions/go-environment@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+      - name: 检查格式、依赖方向和静态问题
+        run: sh scripts/check.sh --fast
+      - name: 检查依赖、构建和测试
+        run: |
+          go mod verify
+          go mod tidy -diff
+          go build ./...
+          sh scripts/test.sh -count=1
