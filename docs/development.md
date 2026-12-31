@@ -15,7 +15,7 @@ sh scripts/setup.sh
 | 命令 | 用途 |
 | --- | --- |
 | `sh scripts/dev.sh` | 在终端里和插件对话，改动代码后自动重新加载 |
-| `sh scripts/check.sh` | 提交前的全部检查，与 CI 相同 |
+| `sh scripts/check.sh` | 提交前的全部检查，含发布阶段的插件检查 |
 | `sh scripts/test.sh -race` | 运行测试并检查并发问题 |
 | `sh scripts/build.sh` | 构建当前平台的插件，放在 `bin/` |
 | `sh scripts/package.sh` | 打包当前平台的安装包 |

@@ -4,8 +4,8 @@ go 1.27.1
 
 require (
 	github.com/AlonaBot/AlonaBot v0.6.2-0.20261224003155-a3a99d36abf3
-	github.com/shitianyaa/alonabot-plugin-pixiv v0.0.0
-	github.com/shitianyaa/alonabot-plugin-wallet v0.0.0
+	github.com/shitianyaa/alonabot-plugin-pixiv v0.1.1-0.20261223021538-00028ae17871
+	github.com/shitianyaa/alonabot-plugin-wallet v0.0.0-20261224003541-77a692044506
 )
 
 require (
@@ -28,7 +28,4 @@ require (
 	modernc.org/sqlite v1.61.0 // indirect
 )
 
-replace (
-	github.com/shitianyaa/alonabot-plugin-pixiv => github.com/FlanChanXwO/alonabot-plugin-pixiv v0.1.1-0.20261223021538-00028ae17871
-	github.com/shitianyaa/alonabot-plugin-wallet => github.com/FlanChanXwO/alonabot-plugin-wallet v0.0.0-20261224003541-77a692044506
-)
+exclude github.com/shitianyaa/alonabot-plugin-wallet v0.0.0

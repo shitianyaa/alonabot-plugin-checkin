@@ -2,10 +2,6 @@ github.com/AlonaBot/AlonaBot v0.6.2-0.20261224003155-a3a99d36abf3 h1:57un5PgxZu2
 github.com/AlonaBot/AlonaBot v0.6.2-0.20261224003155-a3a99d36abf3/go.mod h1:BKpZiJdZM/VtJxTgZST/YC1fW7iIcInFhhA2bB7lcNA=
 github.com/AlonaBot/htmlrender v0.2.0 h1:A59reoM1WqWnp7hD6RHgDfrCA0rEP2lDWFmfnxj5d/4=
 github.com/AlonaBot/htmlrender v0.2.0/go.mod h1:XJDp9j02hWJgH/LPtyedn/VPCmjPIPZ5FxQcBQ+hix4=
-github.com/FlanChanXwO/alonabot-plugin-pixiv v0.1.1-0.20261223021538-00028ae17871 h1:aSpkSU7wPrF7D/PxJetLHqy47jATd53M990QpkjMHs0=
-github.com/FlanChanXwO/alonabot-plugin-pixiv v0.1.1-0.20261223021538-00028ae17871/go.mod h1:Z4YG5vue5trn5FxLF7q6zFfllWxGdmpINwSEDtmFT0A=
-github.com/FlanChanXwO/alonabot-plugin-wallet v0.0.0-20261224003541-77a692044506 h1:k3jMQJSemHfIIqLCcwj5y2m+z566or6YDVoXX+/2csg=
-github.com/FlanChanXwO/alonabot-plugin-wallet v0.0.0-20261224003541-77a692044506/go.mod h1:maqyn1GrG0OVRneDnJmMw81pw19lPvzo5Xl/vm5A4FE=
 github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
 github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
@@ -26,6 +22,10 @@ github.com/ncruces/go-strftime v1.1.0 h1:vtPmPWMkb539RGV9WpWT9EwJGvrOCKvMNI4obWL
 github.com/ncruces/go-strftime v1.1.0/go.mod h1:yVaq7iwCN09vHRrKBrrflXT0M9tTMG2KmZ9Fj7xeG/g=
 github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=
 github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec/go.mod h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=
+github.com/shitianyaa/alonabot-plugin-pixiv v0.1.1-0.20261223021538-00028ae17871 h1:7uMh/c0GkmOnkJWgoG4g3CyBNZYCvEZzTNmWr6qmiXc=
+github.com/shitianyaa/alonabot-plugin-pixiv v0.1.1-0.20261223021538-00028ae17871/go.mod h1:Z4YG5vue5trn5FxLF7q6zFfllWxGdmpINwSEDtmFT0A=
+github.com/shitianyaa/alonabot-plugin-wallet v0.0.0-20261224003541-77a692044506 h1:SqOjsW4fJp9I2wt4sX6oANBXKPl/D1qQHbrd/9UbMaI=
+github.com/shitianyaa/alonabot-plugin-wallet v0.0.0-20261224003541-77a692044506/go.mod h1:maqyn1GrG0OVRneDnJmMw81pw19lPvzo5Xl/vm5A4FE=
 github.com/yuin/goldmark v1.7.16 h1:n+CJdUxaFMiDUNnWC3dMWCIQJSkxH4uz3ZwQBkAlVNE=
 github.com/yuin/goldmark v1.7.16/go.mod h1:ip/1k0VRfGynBgxOz0yCqHrbZXhcjxyuS66Brc7iBKg=
 github.com/yuin/goldmark/v2 v2.1.16 h1:MXvCVo+Cb2SVJ5cwJUzXetDjI7HECRJCkcqylEQtcJo=

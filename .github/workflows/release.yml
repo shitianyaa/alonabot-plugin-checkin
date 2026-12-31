@@ -16,6 +16,7 @@ jobs:
     uses: ./.github/workflows/ci.yml
 
   release:
+    if: github.repository == 'shitianyaa/alonabot-plugin-checkin'
     needs: ci
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -44,27 +45,18 @@ jobs:
             echo "::error::CHANGELOG.md 缺少 $TAG 的更新内容"
             exit 1
           fi
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-        with:
-          go-version-file: go.mod
-      - name: 构建并检查五个平台的安装包
-        shell: bash
+      - uses: AlonaBot/AlonaBot/.github/actions/go-environment@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+      - uses: AlonaBot/AlonaBot/.github/actions/prepare-sdk-cli@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+      - name: 核对插件来源和声明
         run: |
-          set -euo pipefail
-          go mod download github.com/AlonaBot/AlonaBot
-          core=$(go list -m -f '{{.Dir}}' github.com/AlonaBot/AlonaBot)
-          go -C "$core" build -o "$RUNNER_TEMP/alonabot" ./cmd/alonabot
-          targets=(linux/amd64 linux/arm64 windows/amd64 darwin/amd64 darwin/arm64)
-          args=()
-          for target in "${targets[@]}"; do
-            args+=(--target "$target")
-          done
-          "$RUNNER_TEMP/alonabot" pack . --out release-assets "${args[@]}"
-          id=$(awk '$1 == "id:" {print $2}' plugin.yaml)
-          for target in "${targets[@]}"; do
-            file="release-assets/$id-${TAG#v}-${target/\//-}.tar.gz"
-            tar -tzf "$file" | grep -Fx plugin.yaml
-          done
+          grep -Fx "source: github.com/$GITHUB_REPOSITORY" plugin.yaml
+          alonabot check .
+      - uses: AlonaBot/AlonaBot/.github/actions/package-component@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+        with:
+          out: release-assets
+      - uses: AlonaBot/AlonaBot/.github/actions/verify-component@34c2e5f8a794ceda8f18843cfff898d57f505f8c
+        with:
+          out: release-assets
       - name: 上传全部安装包后发布
         env:
           GH_TOKEN: ${{ github.token }}
